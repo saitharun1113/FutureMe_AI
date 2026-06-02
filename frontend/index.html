@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureMe — Sai Tharun’s Founder Labs</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <header class="app-header">
+        <div class="brand">FutureMe</div>
+        <div class="creator-tag">Sai Tharun’s Founder Labs</div>
+    </header>
+
+    <main class="main-container">
+        
+        <section id="form-section" class="card glassmorphism">
+            <div class="card-header">
+                <h1>Meet Your Future Self</h1>
+                <p class="subtitle">Architect your digital canvas. Project your ambitions, track your bottlenecks, and discover who you are destined to become.</p>
+            </div>
+            
+            <form id="reflection-form">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="name">What's your name?</label>
+                        <input type="text" id="name" placeholder="e.g., Sai" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="age">Your current age</label>
+                        <input type="number" id="age" placeholder="e.g., 23" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="goal">What is your grandest ultimate goal?</label>
+                    <input type="text" id="goal" placeholder="e.g., Build a successful AI startup" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="struggle">What is your primary current bottleneck/struggle?</label>
+                    <input type="text" id="struggle" placeholder="e.g., Tactical inconsistency and overthinking" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="oneYearVision">Where must you be exactly 1 year from today?</label>
+                    <textarea id="oneYearVision" rows="3" placeholder="e.g., Running a profitable AI company doing $50k/MRR with absolute lifestyle freedom" required></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label for="tone">FutureMe Perspective Tone</label>
+                    <div class="custom-select-wrapper">
+                        <select id="tone" required>
+                            <option value="Motivational">Motivational (Warm, Inspiring, Supportive)</option>
+                            <option value="Brutally Honest">Brutally Honest (Direct, Sharp, Uncompromising)</option>
+                            <option value="Calm Mentor">Calm Mentor (Peaceful, Wise, Highly Grounded)</option>
+                            <option value="CEO Mode">CEO Mode (Strategic, Hyper-focused, Execution-heavy)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="generate-btn" class="primary-btn">
+                    <span>Generate My FutureMe</span>
+                </button>
+            </form>
+        </section>
+
+        <section id="loading-section" class="card glassmorphism hidden text-center">
+            <div class="loader-pulse"></div>
+            <h2 id="loading-text">Assembling parallel spatial configurations...</h2>
+            <p class="subtitle">Extracting future constraints and optimizing trajectory vectors.</p>
+        </section>
+
+        <section id="result-section" class="hidden">
+            <div class="card glassmorphism result-card">
+                <div class="result-badge">Transmission Secured</div>
+                
+                <div class="identity-block">
+                    <span class="label">Your Future Identity</span>
+                    <h2 id="res-identity">The High-Execution Founder</h2>
+                </div>
+
+                <hr class="divider">
+
+                <div class="message-block">
+                    <span class="label">Message From Your Future Self</span>
+                    <p id="res-message"></p>
+                </div>
+
+                <div class="grid-dashboard">
+                    <div class="dash-box">
+                        <h3>Tactical Action Steps</h3>
+                        <ul id="res-moves"></ul>
+                    </div>
+                    <div class="dash-box">
+                        <h3>Daily Keystone Habit</h3>
+                        <p id="res-habit" class="highlight-text"></p>
+                    </div>
+                    <div class="dash-box">
+                        <h3>Critical Warnings</h3>
+                        <p id="res-warning" class="warning-text"></p>
+                    </div>
+                </div>
+
+                <div class="mantra-banner">
+                    <span class="label">Daily Core Mantra</span>
+                    <p id="res-mantra"></p>
+                </div>
+
+                <div class="action-bar">
+                    <button id="copy-btn" class="secondary-btn">Copy Reflection</button>
+                    <button id="regen-btn" class="secondary-btn">Reset Projection</button>
+                    <button id="start-chat-btn" class="primary-btn">Speak With Your Future Self</button>
+                </div>
+            </div>
+
+            <div id="chat-card" class="card glassmorphism chat-card hidden">
+                <div class="chat-header">
+                    <h3>Direct Temporal Uplink</h3>
+                    <p class="subtitle">Ask your future self anything. Challenge your actions, find strategic clarity, or seek counsel.</p>
+                </div>
+                
+                <div id="chat-messages" class="chat-messages-container">
+                    </div>
+
+                <div id="chat-typing" class="typing-indicator hidden">
+                    <span></span><span></span><span></span>
+                </div>
+
+                <form id="chat-form" class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Ask your FutureMe anything..." required autocomplete="off">
+                    <button type="submit" class="send-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

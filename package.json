@@ -1,0 +1,8 @@
+{
+  "name": "futureme-root",
+  "version": "1.0.0",
+  "description": "Root configuration for deploying FutureMe to Netlify",
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0"
+  }
+}
